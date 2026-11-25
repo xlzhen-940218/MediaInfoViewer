@@ -33,3 +33,9 @@
 /.vs
 /MediaInfoViewer/x64
 /x64
+
+# Linux (GTK3) build artifacts
+/linux/mediainfoviewer
+/linux/mediainfoviewer-arm64
+/linux/tests/gui_selftest
+/dist

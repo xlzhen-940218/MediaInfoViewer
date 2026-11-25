@@ -79,6 +79,11 @@ MediaInfoViewer/
 ├── MediaInfoViewer.sln       VS 2022 解决方案
 ├── docs/
 │   └── screenshot.png        界面截图
+├── linux/                    Linux (GTK3) 移植版 — 见 linux/README.md
+│   ├── MediaInfoViewerLinux.cpp
+│   ├── Makefile
+│   ├── build-deb.sh
+│   └── tests/
 └── MediaInfoViewer/
     ├── MediaInfoViewer.cpp   全部程序逻辑（单编译单元）
     ├── MediaInfoViewer.vcxproj / .filters   工程文件
@@ -87,6 +92,20 @@ MediaInfoViewer/
     ├── MediaInfoViewer.ico   程序图标
     └── MediaInfoViewer.svg   图标矢量源文件（不参与编译）
 ```
+
+## Linux 版（GTK3）
+
+仓库同时提供一个独立的 Linux 移植版，位于 `linux/` 目录，**与 Windows 工程完全隔离**，
+不会影响上面的 VS 解决方案：
+
+```bash
+sudo apt-get install -y g++ pkg-config libgtk-3-dev ffmpeg
+cd linux && make          # 生成 ./mediainfoviewer
+./build-deb.sh             # 打包 amd64 与 arm64 两个 deb（输出到 dist/）
+```
+
+功能与 Windows 版一致：启动扫描、ffprobe 解析、7 列表格、多选复制为 TSV、M3U8 智能跳过。
+详见 [linux/README.md](linux/README.md)。
 
 ## 已知限制
 

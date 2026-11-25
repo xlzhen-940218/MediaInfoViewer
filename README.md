@@ -79,6 +79,11 @@ MediaInfoViewer/
 ├── MediaInfoViewer.sln       Visual Studio 2022 solution
 ├── docs/
 │   └── screenshot.png        Screenshot
+├── linux/                    Linux (GTK3) port — see linux/README.md
+│   ├── MediaInfoViewerLinux.cpp
+│   ├── Makefile
+│   ├── build-deb.sh
+│   └── tests/
 └── MediaInfoViewer/
     ├── MediaInfoViewer.cpp   All program logic (single translation unit)
     ├── MediaInfoViewer.vcxproj / .filters   Project files
@@ -87,6 +92,21 @@ MediaInfoViewer/
     ├── MediaInfoViewer.ico   Application icon
     └── MediaInfoViewer.svg   Vector source of the icon (not compiled)
 ```
+
+## Linux build (GTK3)
+
+The repository also ships a self-contained Linux port in `linux/`, **fully isolated
+from the Visual Studio solution** — building it never affects the Windows project:
+
+```bash
+sudo apt-get install -y g++ pkg-config libgtk-3-dev ffmpeg
+cd linux && make          # produces ./mediainfoviewer
+./build-deb.sh             # packages amd64 + arm64 .deb files into dist/
+```
+
+Feature parity with the Windows build: startup scan, ffprobe parsing, the 7-column
+table, multi-select copy as TSV and the smart M3U8 skip. See
+[linux/README.md](linux/README.md) for details.
 
 ## Known Limitations
 
