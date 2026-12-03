@@ -38,4 +38,10 @@
 /linux/mediainfoviewer
 /linux/mediainfoviewer-arm64
 /linux/tests/gui_selftest
+
+# macOS (SwiftPM / app bundle) build artifacts
+/macos/.build
+/macos/.swiftpm
+/macos/build
+
 /dist
